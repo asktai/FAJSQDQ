@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>法律计算器大全 · WorkBuddy 技能版</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --p1:#0f766e; --p2:#115e59; --p3:#134e4a; --accent:#5eead4; --soft:#f0fdfa;
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7fdfb;color:#0b3b36;line-height:1.6}
+  .hero{background:linear-gradient(160deg,#0f766e 0%,#115e59 55%,#134e4a 100%);color:#fff;padding:64px 24px 76px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(94,234,212,.28);top:-140px;right:-120px}
+  .hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.14);bottom:-120px;left:-80px}
+  .badge{display:inline-block;border:1px solid rgba(94,234,212,.7);color:#5eead4;border-radius:999px;font-size:12px;letter-spacing:2px;padding:5px 16px;margin-bottom:22px}
+  .hero h1{font-size:32px;font-weight:900;letter-spacing:1px;line-height:1.35}
+  .hero h1 span{color:#5eead4}
+  .hero p{margin-top:16px;font-size:15px;color:#ccfbf1;max-width:520px;margin-left:auto;margin-right:auto}
+  .hero .meta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .hero .meta i{font-style:normal;font-size:12px;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 14px}
+
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .card{background:#fff;border-radius:20px;box-shadow:0 10px 36px rgba(15,118,110,.08);padding:28px 24px;margin-top:-34px;position:relative;z-index:2}
+  .card h2{font-size:19px;color:#0b3b36;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .card h2::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(#14b8a6,#0f766e)}
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .feat div{background:var(--soft);border-radius:14px;padding:16px}
+  .feat > div > b{display:block;color:#0f766e;font-size:15px;margin-bottom:4px}
+  .feat small{color:#3f6b64;font-size:12.5px;line-height:1.55}
+
+  .section{margin-top:34px}
+  .steps{counter-reset:s}
+  .steps li{list-style:none;display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px dashed #d9efe9;font-size:14px;color:#2c5751}
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{counter-increment:s;content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+  .steps li span{flex:1;min-width:0;word-break:break-word}
+  .steps li span.nw{flex:0 0 auto;width:auto;white-space:nowrap;word-break:keep-all}
+  .steps b{color:#0b3b36}
+
+  .dls{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .dl{display:block;text-align:center;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;text-decoration:none;border-radius:16px;padding:18px 14px;font-size:16px;font-weight:800;letter-spacing:.5px;box-shadow:0 12px 28px rgba(15,118,110,.26);transition:transform .15s}
+  .dl.alt{background:linear-gradient(135deg,#115e59,#134e4a)}
+  .dl:active{transform:scale(.98)}
+  .dl span{display:block;font-size:11px;font-weight:400;color:#ccfbf1;margin-top:5px;letter-spacing:0;word-break:break-all}
+  .dl em{display:block;font-style:normal;font-size:11px;color:#5eead4;margin-bottom:3px;letter-spacing:1px}
+  .note{margin-top:14px;font-size:12px;color:#5d8a82;text-align:center;line-height:1.8}
+
+  /* ── 微信内引导卡 ── */
+  .wxguide{position:relative;margin-top:20px;background:linear-gradient(180deg,#fff9e6,#fffdf4);border:1.5px solid #f0d998;border-radius:16px;padding:20px 18px 16px}
+  .wxguide-arrow{position:absolute;top:-64px;right:2px;text-align:center;pointer-events:none}
+  .wxguide-arrow-l{display:block;font-size:11px;font-weight:700;color:#0f766e;margin-top:-6px}
+  .wxguide-t > b{display:block;font-size:17px;color:#5c4406;line-height:1.4}
+  .wxguide-t p{margin-top:7px;font-size:13px;color:#7a5c10;line-height:1.65}
+  .wxsteps{margin-top:12px;counter-reset:ws;padding:0;list-style:none}
+  .wxsteps li{counter-increment:ws;position:relative;padding:7px 0 7px 30px;font-size:13.5px;color:#4b3a08;line-height:1.55;word-break:keep-all}
+  .wxsteps li::before{content:counter(ws);position:absolute;left:0;top:7px;width:21px;height:21px;border-radius:50%;background:#0f766e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+  .wxsteps b{color:#0b3b36}
+  .nw{white-space:nowrap}
+  .copybtn{width:100%;margin-top:14px;border:1.5px solid #0f766e;background:#fff;color:#0f766e;border-radius:12px;padding:12px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer}
+  .copybtn:active{transform:scale(.985)}
+  .copybtn.ok{border-color:#0d9488;background:#ecfdf5;color:#0b3b36}
+  .copybtn.ghost{margin-top:10px;border-color:#d9efe9;color:#3f6b64;font-weight:700;font-size:13px}
+  .copyhint{margin-top:8px;font-size:11.5px;color:#8a7a45;text-align:center;line-height:1.6}
+
+  /* ── 微信内点下载的提示层 ── */
+  .wxmask{position:fixed;inset:0;background:rgba(8,40,36,.55);display:flex;align-items:center;justify-content:center;padding:22px;z-index:99}
+  .wxmask[hidden]{display:none !important}
+  .wxbox{background:#fff;border-radius:20px;padding:22px 20px 18px;max-width:360px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .wxbox-top{text-align:right;margin-bottom:-6px}
+  .wxbox h3{font-size:17.5px;color:#0b3b36;line-height:1.4}
+  .wxbox .wxsteps{margin-top:10px}
+  .wxbox-tip{margin-top:10px;font-size:12px;color:#5d8a82;line-height:1.6}
+  .wxbox-close{width:100%;margin-top:16px;border:0;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:12px;padding:13px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
+  .wx{margin-top:16px;background:#fff9e6;border:1px solid #f5e2a8;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#7a5c10;line-height:1.7}
+  .wx b{color:#5c4406}
+
+  .foot{text-align:center;padding:34px 20px 46px;color:#6f9d95;font-size:12px;line-height:1.9}
+  @media(min-width:560px){.hero h1{font-size:40px}.feat{grid-template-columns:repeat(4,1fr)}.dls{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">WORKBUDDY SKILL · 最新版</div>
+    <h1>法律计算器大全<br><span>技能版</span></h1>
+    <p>把 45 个法律计算口径装进 WorkBuddy。算诉讼费、工伤赔偿、利息违约金，一句话调用，本地运行，数据不出院。</p>
+    <div class="meta"><i>45 个计算器</i><i>7 大类</i><i>7 种导出</i><i>四套主题</i><i>离线可用</i></div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>它能做什么</h2>
+      <div class="feat">
+        <div><b>45 个计算器</b><small>受理费、保全费、劳动报酬、工伤赔偿、LPR 利息……覆盖 7 大类常用场景</small></div>
+        <div><b>口径有据</b><small>每项标注法条依据与效力状态，市场调节价项目如实标明「仅作参照」</small></div>
+        <div><b>一键测算单</b><small>预设组合好诉讼全流程费用，一审二审分组、两种费用占比一目了然</small></div>
+        <div><b>四套主题</b><small>墨绿 / 紫 / 红 / 灰金夜间，右侧把手一键换，选择记在本机</small></div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>下载与安装</h2>
+      <ol class="steps">
+        <li><span>选一种格式下载：<b>zip 通用版</b>（任意工具可解包）或 <b>.skill 版</b>（WorkBuddy 一键导入）</span></li>
+        <li><span>zip 版：解压后把文件夹改名为 <b>legal-calculator-suite</b>，在 WorkBuddy 中「本地导入」该文件夹；.skill 版：直接导入文件</span></li>
+        <li><span>直接说「算一下诉讼费」即可调用，无需联网</span></li>
+      </ol>
+      <!-- 微信内专用引导（只在微信中显示） -->
+      <div class="wxguide" id="wxguide" hidden>
+        <div class="wxguide-arrow" aria-hidden="true">
+          <svg viewBox="0 0 120 100" width="104" height="88">
+            <path d="M14 92 C 30 46, 54 22, 92 14" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7"/>
+            <path d="M92 14 l -13 2 M92 14 l -4 13" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+            <g transform="translate(88,6)">
+              <circle cx="3" cy="3" r="2.6" fill="#0f766e"/><circle cx="12" cy="3" r="2.6" fill="#0f766e"/><circle cx="21" cy="3" r="2.6" fill="#0f766e"/>
+            </g>
+          </svg>
+          <span class="wxguide-arrow-l">右上角这里</span>
+        </div>
+        <div class="wxguide-t">
+          <b>先切到浏览器，再点下载</b>
+          <p>微信里不允许直接下载文件，多走这两步就好，地址会自动带过去。</p>
+          <ol class="wxsteps">
+            <li>点右上角<span class="nw">「<b>···</b>」</span></li>
+            <li>选<span class="nw">「<b>在浏览器打开</b>」</span></li>
+            <li>回到本页点下面的下载按钮</li>
+          </ol>
+        </div>
+        <button class="copybtn" id="copybtn" type="button">复制本页链接</button>
+        <div class="copyhint">想把安装包发到电脑上下载，复制链接发给自己即可。</div>
+      </div>
+
+      <div class="dls">
+        <a class="dl" href="./downloads/legal-calculator-suite.skill?sharecode=QMU2663FUP" download><em>一键导入 · .skill</em>下载技能包 · 最新版
+          <span>legal-calculator-suite.skill · 约 664 KB</span>
+        </a>
+        <a class="dl alt" href="./downloads/legal-calculator-suite.zip?sharecode=QMU2663FUP" download><em>通用版 · zip</em>下载技能包 · 最新版
+          <span>legal-calculator-suite.zip · 约 662 KB</span>
+        </a>
+      </div>
+      <div class="note">两个按钮永远是「最新版」，地址不会变，收藏本页即可。<br>两种格式内容一致，zip 为散文件结构、.skill 带顶层目录；技能包在 WorkBuddy 技能环境中运行，本页不收集任何信息。</div>
+
+      <!-- 微信内点下载按钮后的提示层 -->
+      <div class="wxmask" id="wxmask" hidden>
+        <div class="wxbox" role="dialog" aria-modal="true">
+          <div class="wxbox-top">
+            <svg viewBox="0 0 120 40" width="92" height="30" aria-hidden="true">
+              <path d="M6 34 C 34 34, 66 30, 100 10" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 6"/>
+              <path d="M100 10 l -12 1 M100 10 l -3 11" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>微信里下不了，先切浏览器</h3>
+          <ol class="wxsteps">
+            <li>点右上角<span class="nw">「<b>···</b>」</span></li>
+            <li>选<span class="nw">「<b>在浏览器打开</b>」</span></li>
+            <li>在浏览器里点同一个下载按钮</li>
+          </ol>
+          <p class="wxbox-tip">切过去之后，这个提示就不会再出现，直接能下。</p>
+          <button class="wxbox-close" type="button">我知道了</button>
+          <button class="copybtn ghost" id="copybtn2" type="button">复制本页链接（发到电脑用）</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>两种用法，按需选</h2>
+      <div class="feat">
+        <div><b>网页版</b><small>手机浏览器直接开，随手算、可分享测算单，适合临时查数</small></div>
+        <div><b>技能版</b><small>装进 WorkBuddy，对话里调用、批量出报告，适合高频办案</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    法律计算器大全 · 结果仅供参考，具体金额以司法机关及相关部门最终核定为准<br>
+    开发者：爱写程序的律师
+  </footer>
+
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var isWx = /MicroMessenger/i.test(ua);
+    var guide = document.getElementById('wxguide');
+    var mask = document.getElementById('wxmask');
+    var dlLinks = document.querySelectorAll('a.dl');
+
+    // 显示/隐藏一律改 style.display。只改 hidden 属性在部分手机 WebView 里会被
+    // .wxmask{display:flex} 压过去，导致弹层关不掉（已实测踩过）。
+    function showMask() {
+      if (!mask) return;
+      mask.removeAttribute('hidden');
+      mask.style.display = 'flex';
+    }
+    function hideMask() {
+      if (!mask) return;
+      mask.setAttribute('hidden', '');
+      mask.style.display = 'none';
+    }
+    hideMask();
+
+    // 只在微信内显示引导（主路：切浏览器）
+    if (isWx && guide) {
+      guide.hidden = false;
+      dlLinks.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();       // 微信里点了也下不了，直接给指引
+          showMask();
+        });
+      });
+    }
+
+    // 关闭：按钮点击 + 点遮罩空白处 + Esc，三路都要能用
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.closest && t.closest('.wxbox-close')) { hideMask(); return; }
+      if (t === mask) { hideMask(); return; }
+    }, false);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hideMask();
+    }, false);
+
+
+    // 备路：复制链接（跨设备时才用它）
+    function bindCopy(btnId) {
+      var btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var url = location.href;
+        var done = function () {
+          btn.textContent = '已复制，去浏览器粘贴打开';
+          btn.classList.add('ok');
+          setTimeout(function () {
+            btn.textContent = btnId === 'copybtn' ? '复制本页链接' : '复制本页链接（发到电脑用）';
+            btn.classList.remove('ok');
+          }, 2600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) { alert('复制失败，请长按地址栏手动复制：' + url); }
+          document.body.removeChild(ta);
+        }
+      });
+    }
+    bindCopy('copybtn');
+    bindCopy('copybtn2');
+  })();
+  </script>
+</body>
+</html>
