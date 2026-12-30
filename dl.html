@@ -62,6 +62,7 @@
   .dl.flat{background:linear-gradient(155deg,#a5d8f3,#d7eefb);color:#0b3b36;box-shadow:0 10px 24px rgba(165,216,243,.24);text-shadow:none;border-color:rgba(11,59,54,.10)}
   .dl.dou{background:linear-gradient(155deg,#cfe9f7,#eaf6fc);color:#0b3b36;box-shadow:0 10px 24px rgba(207,233,247,.24);text-shadow:none;border-color:rgba(11,59,54,.10)}
   .dl.android{background:linear-gradient(155deg,#e8f5fb,#f6fbfe);color:#0b3b36;box-shadow:0 10px 24px rgba(232,245,251,.22);text-shadow:none;border-color:rgba(11,59,54,.14)}
+  .dl.busy{opacity:.62;pointer-events:none}
   .dl:active{transform:scale(.985)}
   .dl em{display:block;font-style:normal;font-size:11px;letter-spacing:1px;opacity:1;margin-bottom:2px;color:inherit;line-height:1.3}
   .dl b{display:block;font-size:17px;font-weight:800;color:inherit;line-height:1.25;letter-spacing:.2px}
@@ -174,50 +175,47 @@
   </button>
   <p class="sharemsg" id="sharemsg" role="status" aria-live="polite" hidden></p>
 
-  <p class="note" style="margin-top:18px;text-align:left;font-size:12.5px">
-    <b>说明：</b>平铺根目录版、豆包插件版两张卡的下载链接为<b>预留地址</b>——对应安装包尚未制作上传，待补齐后即可点开。
-  </p>
-  <div class="dls" style="margin-top:12px">
-    <a class="dl web" href="https://legal-calculator-suite.app.workbuddy.host/?sharecode=H7T3ASDJM6" data-home target="_blank" rel="noopener">
+  <div class="dls">
+    <a class="dl web" href="https://legal-calculator-suite.app.workbuddy.host/?sharecode=H7T3ASDJM6" data-home data-self-open>
       <em>网页在线版 · 免安装</em>
       <b>法律计算器大全 V3.16.0</b>
       <span>直接打开网页版，45 个计算器当场算 · 网页版 V3.16.0</span>
     </a>
-    <a class="dl skill" href="./downloads/legal-calculator-suite.skill?sharecode=QMU2663FUP" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).skill">
+    <a class="dl skill" href="./downloads/法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).skill" data-en="./downloads/legal-calculator-suite.skill" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).skill">
       <em>一键导入 · .skill</em>
       <b>下载技能包</b>
       <span><span data-no-tr>法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).skill</span> · 约 682 KB</span>
     </a>
-    <a class="dl alt" href="./downloads/legal-calculator-suite.zip?sharecode=QMU2663FUP" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).zip">
+    <a class="dl alt" href="./downloads/法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).zip" data-en="./downloads/legal-calculator-suite.zip" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).zip">
       <em>WorkBuddy 版 · .zip</em>
       <b>下载技能包</b>
       <span><span data-no-tr>法律计算器大全_V1.18.4_20261224_(legal-calculator-suite).zip</span> · 约 680 KB</span>
     </a>
-    <a class="dl uni" href="./downloads/legal-calculator-suite-universal.zip?sharecode=QMU2663FUP" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_通用版.zip">
+    <a class="dl uni" href="./downloads/法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_通用版.zip" data-en="./downloads/legal-calculator-suite-universal.zip" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_通用版.zip">
       <em>通用版 · 不含同名 .skill</em>
       <b>下载通用版 zip</b>
       <span><span data-no-tr>法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_通用版.zip</span> · 只允许放一个文件的环境用这个 · 约 678 KB</span>
     </a>
-    <a class="dl flat" href="./downloads/legal-calculator-suite-flat.zip?sharecode=QMU2663FUP" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_平铺根目录版.zip">
+    <a class="dl flat" href="./downloads/法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_平铺版.zip" data-en="./downloads/legal-calculator-suite-flat.zip" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_平铺版.zip">
       <em>平铺根目录版 · 千问 / 豆包技能 / KIMI</em>
       <b>下载平铺版 zip</b>
-      <span><span data-no-tr>法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_平铺根目录版.zip</span> · ZIP 根目录直接见 SKILL.md · 约 678 KB</span>
+      <span><span data-no-tr>法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_平铺版.zip</span> · ZIP 根目录直接见 SKILL.md · 约 678 KB</span>
     </a>
-    <a class="dl dou" href="./downloads/legal-calculator-suite-doubao.zip?sharecode=QMU2663FUP" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_豆包插件版.zip">
+    <a class="dl dou" href="./downloads/法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_豆包插件版.zip" data-en="./downloads/legal-calculator-suite-doubao.zip" download="法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_豆包插件版.zip">
       <em>豆包插件版 · .zip</em>
       <b>下载豆包插件 zip</b>
       <span><span data-no-tr>法律计算器大全_V1.18.4_20261224_(legal-calculator-suite)_豆包插件版.zip</span> · 豆包插件形态（plugin.json ＋ skills/）· 约 680 KB</span>
     </a>
     <a class="dl android" href="https://legal-calculator-suite.app.workbuddy.host/?sharecode=H7T3ASDJM6" data-home data-action="android-soon" role="button">
       <em>安卓版 · 预留位</em>
-      <b>安卓 App V1.0.0</b>
+      <b>安卓版 V1.0.0</b>
       <span>敬请期待 · 先用网页在线版</span>
     </a>
   </div>
 
   <p class="note">
     <b>前三个文件内容一模一样</b>，只是扩展名与用途不同。<b>平铺根目录版</b>与通用版同内容、只去掉 ZIP 外层 <code>legal-calculator-suite/</code> 目录，供千问／豆包技能／KIMI 上传；<b>豆包插件版</b>按官方 plugin.json＋skills/ 结构另出。<br>
-    保存到本地时自动用上面的<b>中文正式包名</b>；若从 GitHub Release 下载（附件名受平台限制为英文），对应中文名即本页所列五个。<br>
+    保存到本地时自动用上面的<b>中文正式包名</b>（每份都带版别后缀，便于区分）；若从 GitHub Release 下载（附件名受平台限制为英文），对应中文名即本页所列五个。<br>安卓版出包后按同一规则命名，中文名同样带「_安卓版」。<br>
     按钮永远是<b>最新版</b>，地址不会变——<b>收藏本页即可</b>，以后不用再找码。
   </p>
 
@@ -335,6 +333,59 @@
     return SHARE_FALLBACK;
   }
 
+  // 下载直链带上当前 sharecode（宿主对静态资源按码放行；页面在浏览器里打开时自动拼）。
+  // href 指向中文名文件，data-en 指向同字节的英文名原件（取件兜底用）。
+  var shareQ = 'sharecode=' + encodeURIComponent(pageShareCode());
+  function withShare(href) {
+    if (/^https?:/i.test(href)) return href;
+    return href + (href.indexOf('?') >= 0 ? '&' : '?') + shareQ;
+  }
+  function fetchBlob(url) {
+    return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    });
+  }
+  function saveBlobAs(blob, name) {
+    var obj = URL.createObjectURL(blob);
+    var tmp = document.createElement('a');
+    tmp.href = obj; tmp.download = name; tmp.style.display = 'none';
+    document.body.appendChild(tmp); tmp.click();
+    setTimeout(function () { URL.revokeObjectURL(obj); tmp.remove(); }, 800);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.dl:not(.web):not(.android)'), function (a) {
+    var cnUrl = withShare(a.getAttribute('href') || '');
+    var enRaw = a.getAttribute('data-en') || '';
+    a.setAttribute('href', cnUrl);
+    var fname = a.getAttribute('download') || '';
+    // 内嵌预览忽略 download 属性的文件名、只按链接路径取英文名：
+    // 点击时先 fetch 取回文件、再用中文名另存；取件失败则退回浏览器直链下载。
+    if (!fname || typeof fetch !== 'function' || !window.URL || !URL.createObjectURL) return;
+    a.addEventListener('click', function (e) {
+      if (blocked) return;   // 微信等五环境已有拦截层，不抢
+      if (a.getAttribute('data-busy') === '1') { e.preventDefault(); return; }
+      e.preventDefault();
+      a.setAttribute('data-busy', '1');
+      a.classList.add('busy');
+      a.setAttribute('aria-busy', 'true');
+      var p = fetchBlob(cnUrl);
+      if (enRaw) p = p.catch(function () { return fetchBlob(withShare(enRaw)); });
+      p.then(function (blob) { saveBlobAs(blob, fname); })
+       .catch(function () {
+          var fb = document.createElement('a');
+          fb.href = cnUrl; fb.download = fname; fb.style.display = 'none';
+          document.body.appendChild(fb); fb.click(); fb.remove();
+       })
+       .then(function () {
+          setTimeout(function () {
+            a.removeAttribute('data-busy');
+            a.classList.remove('busy');
+            a.removeAttribute('aria-busy');
+          }, 600);
+       });
+    });
+  });
+
   if (blocked) {
     if (bar) { bar.removeAttribute('hidden'); bar.style.display = 'block'; }
     // 网页在线版是普通网页链接（不是文件下载），微信里照常点开，不拦
@@ -441,6 +492,37 @@
     });
   }
   bindShare();
+})();
+</script>
+<script>
+/* 下载页「打开网页版」：优先当前页打开，600ms 未导航则降级新开页 */
+(function () {
+  function tip(msg) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;padding:10px 16px;border-radius:10px;background:#1f2937;color:#fff;font:700 13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.22);max-width:90vw;text-align:center';
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2600);
+  }
+  document.querySelectorAll('a[data-self-open]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var url = a.href, left = false;
+      var onLeave = function () { left = true; };
+      window.addEventListener('pagehide', onLeave, { once: true });
+      window.addEventListener('beforeunload', onLeave, { once: true });
+      try { window.location.assign(url); } catch (err) { /* 交给降级 */ }
+      setTimeout(function () {
+        if (left) return;
+        window.removeEventListener('pagehide', onLeave);
+        window.removeEventListener('beforeunload', onLeave);
+        var w = null;
+        try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (err) {}
+        tip(w ? '当前页无法打开，已改为新开页' : '当前页无法打开，新开页也被拦截，请长按复制链接');
+      }, 600);
+    });
+  });
 })();
 </script>
 </body>
